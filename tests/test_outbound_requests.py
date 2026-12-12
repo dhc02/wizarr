@@ -730,7 +730,15 @@ def test_guarded_get_sends_nothing_to_a_refused_address(
 
 
 @pytest.mark.parametrize(
-    "path", ["/jf/scan", "/emby/scan", "/abs/scan", "/kavita/scan", "/komga/scan"]
+    "path",
+    [
+        "/jf/scan",
+        "/emby/scan",
+        "/abs/scan",
+        "/kavita/scan",
+        "/komga/scan",
+        "/silo/scan",
+    ],
 )
 def test_media_scan_checks_the_resolved_address(
     admin_client, listener, monkeypatch, path
@@ -745,7 +753,7 @@ def test_media_scan_checks_the_resolved_address(
 
 @pytest.mark.parametrize(
     "server_type",
-    ["jellyfin", "emby", "audiobookshelf", "kavita", "komga", "romm", "plex"],
+    ["jellyfin", "emby", "audiobookshelf", "kavita", "komga", "romm", "plex", "silo"],
 )
 def test_scan_with_typed_credentials_checks_the_resolved_address(
     app, session, listener, monkeypatch, server_type
@@ -788,7 +796,9 @@ def test_media_scan_refuses_a_backslash_url(admin_client, listener):
     assert listener.requests == []
 
 
-@pytest.mark.parametrize("path", ["/jf/scan", "/emby/scan", "/komga/scan"])
+@pytest.mark.parametrize(
+    "path", ["/jf/scan", "/emby/scan", "/komga/scan", "/silo/scan"]
+)
 def test_media_scan_does_not_follow_redirect_to_another_host(
     admin_client, listener, other_listener, path
 ):

@@ -158,6 +158,23 @@
                     {{ toggle("allow_mobile_uploads_" ~ s.id, "allow_mobile_uploads", _("Allow Mobile Uploads"), s.allow_mobile_uploads) }}
                   {% elif s.server_type in ["audiobookshelf", "komga"] %}
                     {{ toggle("allow_downloads_" ~ s.id, "allow_downloads", _("Allow Downloads"), s.allow_downloads) }}
+                  {% elif s.server_type == "silo" %}
+                    {{ toggle("allow_downloads_" ~ s.id, "allow_downloads", _("Allow Downloads"), s.allow_downloads) }}
+                    <!-- Sent to Silo as the account's stream limit. Empty keeps the limit of the Silo access group. -->
+                    <div>
+                      <label for="max_active_sessions_{{ s.id }}" class="{{ label_class }}">
+                        {{ _("Max Active Sessions") }}
+                        <span class="text-gray-500 ml-1">({{ _("simultaneous devices") }})</span>
+                      </label>
+                      <input id="max_active_sessions_{{ s.id }}"
+                             name="max_active_sessions"
+                             type="number"
+                             inputmode="numeric"
+                             min="0"
+                             max="100"
+                             placeholder="0 = unlimited"
+                             class="{{ field_class }}">
+                    </div>
                   {% endif %}
                   <!-- Library dropdown-search -->
                   <div>

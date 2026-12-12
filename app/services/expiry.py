@@ -313,6 +313,7 @@ def get_server_disable_capabilities() -> dict[str, bool]:
         "kavita": True,  # Removes library access
         "komga": True,  # Removes library access
         "romm": True,
+        "silo": True,
         "navidrome": False,  # Not supported
         "drop": False,  # Not supported
     }

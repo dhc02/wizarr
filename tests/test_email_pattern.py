@@ -11,7 +11,16 @@ import pytest
 
 from app.services.media import client_base
 
-MODULES = ["audiobookshelf", "drop", "jellyfin", "kavita", "komga", "romm", "service"]
+MODULES = [
+    "audiobookshelf",
+    "drop",
+    "jellyfin",
+    "kavita",
+    "komga",
+    "romm",
+    "service",
+    "silo",
+]
 
 
 @pytest.mark.parametrize("name", MODULES)

@@ -18,11 +18,12 @@ from .plex.routes import plex_bp
 from .public.routes import public_bp
 from .settings.routes import settings_bp
 from .setup.routes import setup_bp
+from .silo.routes import silo_bp
 from .webauthn.routes import webauthn_bp
 from .wizard.routes import wizard_bp
 from .wizard_admin.routes import wizard_admin_bp
 
-# NOTE: Server-specific join routes (jellyfin_bp, emby_bp, abs_bp, kavita_bp, komga_bp)
+# NOTE: Server-specific join routes (jellyfin_bp, emby_bp, abs_bp, kavita_bp, komga_bp, silo_bp)
 # are now deprecated in favor of the unified invitation processor.
 # They are kept registered for backward compatibility and admin/scan functions.
 
@@ -42,6 +43,7 @@ all_blueprints = (
     abs_bp,
     kavita_bp,
     komga_bp,
+    silo_bp,
     api_bp,
     status_bp,
     api_keys_bp,

@@ -347,6 +347,7 @@ def join():
         "romm",
         "kavita",
         "komga",
+        "silo",
     ):
         from app.forms.join import JoinForm
         from app.services.invitation_flow.workflows import _get_server_colors
@@ -609,7 +610,13 @@ def _create_remaining_accounts(
     failed = []
     created = 0
     for srv in servers:
-        if srv.server_type not in ("jellyfin", "emby", "audiobookshelf", "romm"):
+        if srv.server_type not in (
+            "jellyfin",
+            "emby",
+            "audiobookshelf",
+            "romm",
+            "silo",
+        ):
             continue  # unknown server type
 
         # Check again just before the account is created: on an unlimited
@@ -624,6 +631,15 @@ def _create_remaining_accounts(
                 uid = client.create_user(username, pw)
                 permissions = _apply_safe_media_user_policy(
                     client, uid, invitation, srv
+                )
+            elif srv.server_type == "silo":
+                uid = client.create_user(
+                    username,
+                    pw,
+                    email=email,
+                    library_ids=client._invited_library_ids(invitation),
+                    allow_downloads=permissions["allow_downloads"],
+                    max_streams=getattr(invitation, "max_active_sessions", None),
                 )
             else:
                 uid = client.create_user(username, pw, email=email)

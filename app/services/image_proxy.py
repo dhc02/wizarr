@@ -444,7 +444,7 @@ class ImageProxyService:
         server = db.session.get(MediaServer, server_id)
         headers: dict[str, str] = {}
         if server and server.api_key:
-            if server.server_type == "audiobookshelf":
+            if server.server_type in ("audiobookshelf", "silo"):
                 headers["Authorization"] = f"Bearer {server.api_key}"
             elif server.server_type == "jellyfin":
                 headers["X-MediaBrowser-Token"] = server.api_key

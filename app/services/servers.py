@@ -169,6 +169,37 @@ def check_romm(url: str, token: str) -> tuple[bool, str]:
         return handle_connection_error(e, _("RomM"))
 
 
+def check_silo(url: str, token: str) -> tuple[bool, str]:
+    """Quick connectivity check for a Silo instance.
+
+    We list one account through the native API. That needs an API key of an
+    admin account (with the ``admin:users`` scope when the key is scoped),
+    which is also what Wizarr needs to manage users.
+    """
+    try:
+        resp = outbound.get(
+            f"{url.rstrip('/')}/api/v2/admin/users",
+            params={"limit": 1},
+            headers={"Accept": "application/json", "Authorization": f"Bearer {token}"},
+            timeout=10,
+        )
+        if resp.status_code in (401, 403):
+            return False, _(
+                "Silo refused the API key. Use an API key of a Silo admin account. A scoped key needs admin:users, libraries:read and admin:monitor:read."
+            )
+        if resp.status_code == 404:
+            return False, _(
+                "No Silo API at this URL. Use the address of the Silo web app, not the Jellyfin-compatible port."
+            )
+        if resp.status_code != 200:
+            raise ServerResponseError(resp.status_code, resp.url)
+        if not isinstance(resp.json().get("items"), list):
+            raise ValueError("Unexpected Silo response format")
+        return True, ""
+    except Exception as e:
+        return handle_connection_error(e, _("Silo"))
+
+
 def check_komga(url: str, token: str) -> tuple[bool, str]:
     """Quick connectivity check for a Komga instance.
 

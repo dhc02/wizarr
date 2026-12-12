@@ -21,6 +21,7 @@ _SERVER_TAG_COLOURS = {
     "audiobookshelf": "#E9C9AA",  # peach
     "abs": "#E9C9AA",  # alias for Audiobookshelf (ABS)
     "romm": "#C3B1E1",  # light purple
+    "silo": "#A7D8DE",  # pale teal
 }
 
 _DEFAULT_COLOUR = "#E0E0E0"  # neutral grey fallback

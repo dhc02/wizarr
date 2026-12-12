@@ -17,3 +17,4 @@ from .romm import RommClient  # noqa: F401
 
 # Export service functions
 from .service import get_media_client  # noqa: F401
+from .silo import SiloClient  # noqa: F401

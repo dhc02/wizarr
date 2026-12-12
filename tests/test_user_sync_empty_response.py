@@ -21,6 +21,7 @@ from app.services.media.komga import KomgaClient
 from app.services.media.navidrome import NavidromeClient
 from app.services.media.plex import PlexClient
 from app.services.media.romm import RommClient
+from app.services.media.silo import SiloClient
 
 
 def _make_server(session, server_type):
@@ -133,6 +134,7 @@ class _EmptyResp:
         (KavitaClient, "kavita"),
         (RommClient, "romm"),
         (DropClient, "drop"),
+        (SiloClient, "silo"),
     ],
 )
 def test_empty_remote_preserves_local_users(session, cls, server_type):

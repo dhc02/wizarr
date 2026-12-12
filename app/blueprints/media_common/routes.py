@@ -137,6 +137,7 @@ def register_media_blueprints(app):
         ("kavita", "/kavita"),
         ("komga", "/komga"),
         ("romm", "/romm"),
+        ("silo", "/silo"),
     ]
 
     for server_type, url_prefix in media_configs:
